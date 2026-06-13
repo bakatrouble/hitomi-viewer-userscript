@@ -11,7 +11,7 @@ export default defineConfig({
             entry: 'src/main.ts',
             userscript: {
                 name: 'Hitomi.la gallery viewer',
-                namespace: 'bakatrouble.me',
+                namespace: 'hitomi.bakatrouble.me',
                 match: ['https://hitomi.la/reader/*'],
                 grant: ['GM.addStyle', 'unsafeWindow'],
             },

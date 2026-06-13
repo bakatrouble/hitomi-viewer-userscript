@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useTemplateRef } from "vue";
+import { computed, useTemplateRef, watch } from "vue";
 import { useElementBounding } from "@vueuse/core";
 import { unsafeWindow } from "$";
 
@@ -52,7 +52,9 @@ const prefetchImages = computed(() => {
         result.push(srcFromPage(galleryInfo.files[pageNumber.value! + 1]));
     }
     return result;
-})
+});
+
+watch(pageNumber, () => container.value?.scroll({ top: 0, behavior: 'instant' }));
 </script>
 
 <template>

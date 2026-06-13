@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+    --color-navbar-bg: #520000;
+    --color-navbar-text: #ca9696;
+    --color-background: #171717;
+    --color-button-active: #5f3030;
+}
+
+body {
+    @apply bg-background;
+}

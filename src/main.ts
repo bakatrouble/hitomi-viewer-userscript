@@ -5,9 +5,6 @@ import App from './App.vue';
 
 createApp(App).mount(
     (() => {
-        console.log('galleryinfo', window.galleryinfo);
-        // (document.querySelector('.navbar')! as HTMLDivElement).style.display = 'none';
-        // (document.querySelector('#comicImages')! as HTMLDivElement).style.display = 'none';
         document.querySelectorAll([
             '.navbar',
             '.mobile-navbar',
@@ -17,7 +14,13 @@ createApp(App).mount(
             '#popmagicldr',
             '#comicImages',
             'link[rel=stylesheet]',
-        ].join(',')).forEach(el => el.remove());
+        ].join(',')).forEach(el => {
+            if (el.tagName === 'LINK') {
+                el.remove();
+            } else {
+                (el as HTMLElement).style.display = 'none';
+            }
+        });
         const app = document.createElement('div');
         document.body.append(app);
         return app;

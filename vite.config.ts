@@ -10,8 +10,8 @@ export default defineConfig({
         monkey({
             entry: 'src/main.ts',
             userscript: {
-                icon: 'https://vitejs.dev/logo.svg',
-                namespace: 'npm/vite-plugin-monkey',
+                name: 'Hitomi.la gallery viewer',
+                namespace: 'bakatrouble.me',
                 match: ['https://hitomi.la/reader/*'],
                 grant: ['GM.addStyle', 'unsafeWindow'],
             },

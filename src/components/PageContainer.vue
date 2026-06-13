@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useTemplateRef, watch } from "vue";
+import { computed, ref, useTemplateRef, watch } from "vue";
 import { useElementBounding } from "@vueuse/core";
 import { unsafeWindow } from "$";
 
@@ -10,6 +10,7 @@ const { galleryInfo, sizePolicy, scale } = defineProps<{
 }>();
 const pageNumber = defineModel<number>('pageNumber');
 const file = computed(() => galleryInfo.files[pageNumber.value || 0]);
+const visible = ref(false);
 const container = useTemplateRef('container');
 const boundingBox = useElementBounding(container);
 const imageSize = computed(() => {
@@ -54,25 +55,46 @@ const prefetchImages = computed(() => {
     return result;
 });
 
-watch(pageNumber, () => container.value?.scroll({ top: 0, behavior: 'instant' }));
+watch(pageNumber, () => visible.value = false);
+
+const onImageLoad = () => {
+    container.value?.scroll({ top: 0, behavior: 'instant' });
+    setTimeout(() => visible.value = true, 0);
+}
+
+const onNavigate = (e: MouseEvent) => {
+    const target = e.target as HTMLElement;
+    const rect = target.getBoundingClientRect();
+    const clickPosition = (e.x - rect.x) / rect.width;
+    if (clickPosition <= .3) {
+        if (pageNumber.value! > 0) {
+            pageNumber.value!--;
+        }
+    } else {
+        if (pageNumber.value! < galleryInfo.files.length - 1) {
+            pageNumber.value!++;
+        }
+    }
+}
 </script>
 
 <template>
 <div class="page-container" ref="container">
     <div class="relative m-auto">
         <a
-            v-if="pageNumber! > 0"
-            class="absolute w-1/3 top-0 bottom-0 left-0"
-            :href="`#${pageNumber!-1}`"
-            @click.prevent="pageNumber!--"
-        />
-        <a
-            v-if="pageNumber! < galleryInfo.files.length - 1"
-            class="absolute w-2/3 top-0 bottom-0 right-0"
-            :href="`#${pageNumber!+1}`"
-            @click.prevent="pageNumber!++"
-        />
-        <img alt="Page" :src="pageSrc" v-bind="imageSize" />
+            :href="pageNumber! < galleryInfo.files.length - 1 ? `#${pageNumber!+2}` : `#${pageNumber!+1}`"
+            @click.prevent="onNavigate"
+            title="Click to navigate"
+        >
+            <img
+                alt="Page"
+                :src="pageSrc"
+                v-bind="imageSize"
+                :key="pageNumber"
+                :data-visible="visible"
+                @load="onImageLoad"
+            />
+        </a>
     </div>
 </div>
 <img alt="preload" v-for="prefetch in prefetchImages" rel="preload" :src="prefetch" class="hidden" />
@@ -83,5 +105,9 @@ watch(pageNumber, () => container.value?.scroll({ top: 0, behavior: 'instant' })
 
 .page-container {
     @apply grow overflow-y-auto flex flex-col items-center py-2;
+}
+
+img {
+    @apply opacity-0 data-visible:opacity-100;
 }
 </style>

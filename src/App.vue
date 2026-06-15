@@ -3,7 +3,8 @@ import { onMounted, ref, watch } from "vue";
 import Navbar from "./components/Navbar.vue";
 import PageContainer from "./components/PageContainer.vue";
 import { useLocalStorage } from "@vueuse/core";
-import { unsafeWindow } from "$";
+
+import { w } from "./utils";
 
 const loading = ref(true);
 const galleryInfo = ref<HitomiGalleryInfo>();
@@ -13,9 +14,9 @@ const sizePolicy = useLocalStorage<SizePolicy>('viewer-size-policy', 'viewport-w
 
 onMounted(() => {
     const interval = setInterval(() => {
-        if (unsafeWindow.galleryinfo) {
+        if (w.galleryinfo) {
             clearInterval(interval);
-            galleryInfo.value = unsafeWindow.galleryinfo;
+            galleryInfo.value = w.galleryinfo;
             loading.value = false;
         }
     }, 100);
@@ -30,7 +31,7 @@ onMounted(() => {
 });
 
 watch(pageNumber, () => {
-    location.replace(`#${pageNumber.value + 1}`);
+    history.replaceState({}, '', `#${pageNumber.value + 1}`);
 });
 </script>
 

@@ -22,5 +22,10 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.vue",
+    "node_modules/.pnpm/vite-plugin-monkey@8.0.6_postcss@8.5.15_vite@8.0.16_jiti@2.7.0_/node_modules/vite-plugin-monkey/global.d.ts"
+  ]
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from "vue";
 import { useElementBounding } from "@vueuse/core";
-import { unsafeWindow } from "$";
+
+import { w } from "../utils";
 
 const { galleryInfo, sizePolicy, scale } = defineProps<{
     galleryInfo: HitomiGalleryInfo;
@@ -36,7 +37,7 @@ const imageSize = computed(() => {
     return undefined;
 });
 
-const srcFromPage = (page: HitomiMedia) => unsafeWindow.url_from_url_from_hash(galleryInfo.id, page, page.hasavif ? 'avif' : 'webp');
+const srcFromPage = (page: HitomiMedia) => w.url_from_url_from_hash(galleryInfo.id, page, page.hasavif ? 'avif' : 'webp');
 
 const pageSrc = computed(() => {
     return srcFromPage(file.value);
@@ -73,6 +74,8 @@ const onNavigate = (e: MouseEvent) => {
     } else {
         if (pageNumber.value! < galleryInfo.files.length - 1) {
             pageNumber.value!++;
+        } else {
+            location.href = galleryInfo.galleryurl;
         }
     }
 }
